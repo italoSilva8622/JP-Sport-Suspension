@@ -1,0 +1,41 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+main{
+    background-color: red;
+}
+
+.cabecalho{
+    background-color: teal;
+}
+
+.painel{
+    background-color: aqua;
+}
+
+.servico{
+    background-color: blueviolet;
+}
+
+.projeto{
+    background-color: brown;
+}
+
+.sobre{
+    background-color: cadetblue;
+}
+
+.avaliacoes{
+    background-color: chartreuse;
+}
+
+.contato{
+    background-color: crimson;
+}
+
+.rodape {
+    background-color: violet;
+}
