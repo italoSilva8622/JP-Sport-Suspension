@@ -11,6 +11,7 @@
     --text: #A1A1AA;
     --border: #3E3F40;
     --button: #DC2626;
+    --card: #202026;
     --span: "Saira Condensed", sans-serif;
     --h2: "Space Grotesk", sans-serif;
     --p: "IBM Plex Sans Condensed", sans-serif;
@@ -28,7 +29,6 @@
 body {
     background-color: var(--background);
     color: var(--title);
-    margin: 0;
 }
 
 a {
@@ -223,8 +223,70 @@ a {
     }
 }
 
+/* Estilização da section service */
 .service {
-    background-color: blueviolet;
+    max-width: 1100px;
+    margin: 60px 30px;
+}
+
+.service-title{
+    text-align: left;
+    font-family: var(h2);
+    font-size: 45px;
+    line-height: 1.2;
+    margin-bottom: 40px;
+}
+
+.card-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.card{
+    background-color: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(220, 38, 38, 0.3);
+}
+
+.card-container .card:first-child{
+    grid-column: span 2;
+}
+
+.service-img{
+    width: 52px;
+    height: 52px;
+    margin: 10px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-content{
+    margin: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-content h3{
+    margin-bottom: 10px;
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.card-content span{
+    font-size: 15px;
+    flex-grow: 1;
+    color: var(--text);
 }
 
 .project {
