@@ -104,7 +104,20 @@ main {
     width: 100%;
 }
 
+.button-header{
+    background-color: var(--button);
+    color: var(--title);
+    border: none;
+    border-radius: 3px;
+    height: 45px;
+    width: 200px;
+    font-size: 12px;
+    font-weight: 600;
+}
 
+.button-header:hover{
+    box-shadow: 2px 2px 35px rgba(220, 38, 38, 0.8);
+}
 
 .panel {
     background-color: aqua;
