@@ -1,41 +1,138 @@
-*{
+@import url('https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap');
+
+:root {
+    --background: #121214;
+    --title: #FFFFFF;
+    --text: #A1A1AA;
+    --border: #3E3F40;
+    --button: #DC2626;
+    --span: "Saira Condensed", sans-serif;
+    --h2: "Space Grotesk", sans-serif;
+    --p: "IBM Plex Sans Condensed", sans-serif;
+    --link: "Rajdhani", sans-serif;
+}
+
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-main{
+body {
+    background-color: var(--background);
+    color: var(--title);
+}
+
+a {
+    text-decoration: none;
+    color: var(--title);
+}
+
+main {
     background-color: red;
 }
 
-.cabecalho{
-    background-color: teal;
+.header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-width: 650px;
+    height: 65px;
+    z-index: 1000;
+    background-color: transparent;
+    transition: background-color 0.4s ease, box-shadow 0.4s ease;
 }
 
-.painel{
+.header::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #121214;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6), url("./../img/logo02.png"));
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.4s ease;
+}
+
+.header.rolando::before{
+    opacity: 1;
+}
+
+.logo-header {
+    margin-left: 30px;
+    width: 135px;
+    filter: drop-shadow(4px 2px 5px rgba(161, 161, 170, 0.9))
+}
+
+.link-header {
+    position: relative;
+    display: inline-block;
+    z-index: 2000;
+    margin-right: 20px;
+    padding-bottom: 4px;
+    font-family: var(--link);
+    font-weight: 600;
+    font-size: 20px;
+    text-shadow: 0px 5px 10px rgba(161, 161, 170, 0.9);
+}
+
+.link-header::after{
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--button);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+.link-header:hover::after{
+    width: 100%;
+}
+
+.panel {
     background-color: aqua;
+    margin-top: 65px;
 }
 
-.servico{
+.service {
     background-color: blueviolet;
 }
 
-.projeto{
+.project {
     background-color: brown;
 }
 
-.sobre{
+.about {
     background-color: cadetblue;
 }
 
-.avaliacoes{
+.statistic {
+    background-color: springgreen;
+}
+
+.reviews {
     background-color: chartreuse;
 }
 
-.contato{
+.contact {
     background-color: crimson;
 }
 
-.rodape {
+.baseboard {
     background-color: violet;
 }
