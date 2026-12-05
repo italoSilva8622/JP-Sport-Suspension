@@ -235,17 +235,22 @@ a {
     color: var(--text);
     text-transform: uppercase;
     font-size: 12px;
-    font-family: var(--span);
-    word-spacing: 5px;
+    font-weight: 500;
+    font-family: var(--p);
+    line-height: 1.5;
+    letter-spacing: .18em;
+    margin-bottom: 13px;
 }
 
 .service-title {
     text-transform: uppercase;
     text-align: left;
     font-family: var(--h2);
-    font-size: 45px;
-    line-height: 1.2;
-    margin-bottom: 40px;
+    font-weight: 700;
+    font-size: clamp(34px, 4vw, 58px);
+    letter-spacing: -.052em;
+    line-height: .98;
+    /* margin-bottom: 40px; */
 }
 
 .service-container {
@@ -330,10 +335,13 @@ a {
 .title-left span {
     display: block;
     color: var(--text);
-    text-transform: uppercase;
     font-size: 12px;
-    font-family: var(--span);
-    word-spacing: 5px;
+    font-family: var(--p);
+    font-weight: 500;
+    text-transform: uppercase;
+    line-height: 1.5;
+    letter-spacing: .18em;
+    margin-bottom: 13px;
 }
 
 .title-left h2 {
@@ -356,6 +364,8 @@ a {
     line-height: 1.72;
     color: var(--text);
     font-family: var(--h2);
+    max-width: 66ch;
+    text-transform: uppercase;
 }
 
 .project-photo{
@@ -382,8 +392,74 @@ a {
     transform: scale(1.02)
 }
 
+/* Estilização da section about da página */
 .about {
-    background-color: cadetblue;
+    border-top: 1px solid var(--border);
+}
+
+.about-container{
+    margin: 60px 30px;
+}
+
+.about-content{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 50px;
+}
+
+.about-content-left{
+    width: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.about-contet-eyebrow{
+    font-family: var(--p);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--text);
+    margin-bottom: 14px;
+    letter-spacing: .18em;
+
+}
+
+.about-content-left h2{
+    font-weight: 700;
+    font-size: clamp(34px, 4vw, 58px);
+    font-family: var(--h2);
+    line-height: 0.98;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+}
+
+.about-content-p{
+    font-family: var(--h2);
+    font-size: clamp(16px, 1.35vw, 19px);
+    line-height: 1.72;
+    max-width: 66ch;
+    color: var(--text);
+}
+
+.copy{
+    margin-top: 18px;
+}
+
+.linha{
+    border: 1px solid var(--border);
+}
+
+.about-content-right {
+    width: auto;
+    display: flex;
+    align-items: center;
+}
+
+.about-img{
+    border: 1px solid var(--border);
 }
 
 .statistic {
