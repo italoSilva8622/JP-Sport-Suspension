@@ -1,9 +1,51 @@
 //Animação do header ao rolar a página
 const header = document.querySelector('header')
 window.addEventListener('scroll', () => {
-    if(window.scrollY > 50){
+    if (window.scrollY > 50) {
         header.classList.add('rolando')
-    }else {
+    } else {
         header.classList.remove('rolando')
     }
 })
+
+//Animação dos números da section statistic 
+const sectionNumber = document.getElementById('section-number')
+const accountants = document.querySelectorAll('.number')
+let animate = false
+
+function animateNumbers() {
+    accountants.forEach(counter => {
+        const start = + (counter.getAttribute('data-inicio') || 0)
+        const target = +counter.getAttribute('data-target')
+        const suffix = counter.getAttribute('data-sufixo') || ''
+        const duration = 2000
+        const increment = target / (duration / 16)
+
+        let actual = start
+
+        const update = () => {
+            actual += increment
+
+            if (actual < target) {
+                counter.innerText = Math.ceil(actual) + suffix
+                requestAnimationFrame(update)
+            } else {
+                counter.innerText = target + suffix
+            }
+        }
+
+        update()
+    })
+}
+
+if (sectionNumber) {
+    const observer = new IntersectionObserver((entry) => {
+        if (entry[0].isIntersecting && !animate) {
+            animateNumbers()
+            animate = true
+        }
+    }, { threshold: 0.5 }
+)
+
+    observer.observe(sectionNumber)
+}
