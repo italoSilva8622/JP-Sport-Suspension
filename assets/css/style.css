@@ -183,6 +183,7 @@ a {
     font-family: var(--link);
     font-weight: 500;
     font-size: 30px;
+    text-transform: uppercase;
     border: 1px solid var(--border);
     border-radius: 5px;
     background-color: transparent;
@@ -781,6 +782,8 @@ a {
     border-top: 1px solid var(--border);
     padding-top: 24px;
     margin-top: 40px;
+    margin-left: 80px;
+    margin-right: 80px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -815,7 +818,7 @@ a {
     /* Distância da borda direita */
     width: 60px;
     height: 60px;
-    background-color: #25d366;
+    background-color: #121313; 
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -827,6 +830,6 @@ a {
 }
 
 .whatsapp-float:hover {
-    background-color: #1ebe5d;
+    border: 1px solid #1ebe5d;
     transform: scale(1.08);
 }
