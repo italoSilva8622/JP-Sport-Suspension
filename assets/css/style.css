@@ -7,7 +7,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
 
 :root {
-    --background: #121214;
+    --background: #000000;
     --title: #FFFFFF;
     --text: #A1A1AA;
     --border: #3E3F40;
@@ -117,6 +117,7 @@ a {
     width: 200px;
     font-size: 12px;
     font-weight: 600;
+    text-transform: uppercase;
 }
 
 .button-header:hover {
