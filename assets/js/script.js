@@ -49,3 +49,20 @@ if (sectionNumber) {
 
     observer.observe(sectionNumber)
 }
+
+//Animação das sections ao rolar a página
+const observerSection = new IntersectionObserver((entry) => {
+    entry.forEach((entry) => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('active')
+
+            observerSection.unobserve(entry.target)
+        }
+    })
+}, {
+    threshold: 0.15
+})
+
+document.querySelectorAll('.reveal').forEach((section) => {
+    observerSection.observe(section)
+})
