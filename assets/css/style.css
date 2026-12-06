@@ -96,16 +96,29 @@ a {
     filter: drop-shadow(4px 2px 5px rgba(161, 161, 170, 0.9))
 }
 
+.nav-header{
+    display: flex;
+    align-items: center;
+    margin-right: 30px;
+}
 .link-header {
     position: relative;
     display: inline-block;
     z-index: 2000;
     margin-right: 20px;
     padding-bottom: 4px;
-    font-family: var(--link);
-    font-weight: 600;
-    font-size: 20px;
+    color: #e1e6e9;
+    font-family: var(--p);
+    font-weight: 500;
+    font-size: 12px;
     text-shadow: 0px 5px 10px rgba(161, 161, 170, 0.9);
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    transition: .2s;
+}
+
+.link-header:hover{
+    color: var(--title);
 }
 
 .link-header::after {
@@ -125,15 +138,23 @@ a {
 }
 
 .button-header {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    /* margin-right: 20px; */
     background-color: var(--button);
     color: var(--title);
     border: none;
-    border-radius: 3px;
     height: 45px;
-    width: 200px;
+    padding: 0 20px;
+    /* width: 200px; */
+    font-family: var(--p);
     font-size: 12px;
     font-weight: 600;
+    line-height: 1;
     text-transform: uppercase;
+    letter-spacing: 0.09em;
 }
 
 .button-header:hover {
@@ -561,6 +582,36 @@ a {
 
 .copy {
     margin-top: 18px;
+}
+
+.link-instagram {
+    height: 48px;
+    min-width: 154px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    margin-top: 28px;
+    padding: 12px 22px;
+    border: 1px solid var(--border);
+    background-color: var(--background);
+    color: var(--title);
+    font-family: var(--p);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.link-instagram svg {
+    flex-shrink: 0;
+    transform: transform 0.25s ease;
+}
+
+.link-instagram:hover {
+    background-color: var(--button);
+    border-color: var(--button);
 }
 
 .linha {
