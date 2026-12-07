@@ -66,3 +66,24 @@ const observerSection = new IntersectionObserver((entry) => {
 document.querySelectorAll('.reveal').forEach((section) => {
     observerSection.observe(section)
 })
+
+// Menu Mobile (Hambúrguer)
+const menuToggle = document.querySelector('.menu-toggle')
+const navHeader = document.querySelector('.nav-header')
+
+if (menuToggle && navHeader) {
+    menuToggle.addEventListener('click', () => {
+        const isOpen = navHeader.classList.toggle('open')
+        menuToggle.classList.toggle('active')
+        menuToggle.setAttribute('aria-expanded', isOpen)
+    })
+
+    // Fecha o menu ao clicar em qualquer link
+    navHeader.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            navHeader.classList.remove('open')
+            menuToggle.classList.remove('active')
+            menuToggle.setAttribute('aria-expanded', 'false')
+        })
+    })
+}
