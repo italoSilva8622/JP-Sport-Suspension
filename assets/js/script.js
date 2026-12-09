@@ -13,13 +13,30 @@ const sectionNumber = document.getElementById('section-number')
 const accountants = document.querySelectorAll('.number')
 let animate = false
 
+function calculateYears(dateString){
+    const today = new Date()
+    const [year, month, day] = dateString.split('-').map(Number)
+
+    let years = today.getFullYear() - year
+    const currentMonth = today.getMonth() + 1
+    const currentDay = today.getDate()
+
+    if (currentMonth < month || (currentMonth === month && currentDay < day)) {
+        years--
+    }
+
+    return years
+
+}
+
 function animateNumbers() {
     accountants.forEach(counter => {
         const start = + (counter.getAttribute('data-inicio') || 0)
-        const target = +counter.getAttribute('data-target')
+        const foundingDate = counter.getAttribute('data-fundacao')
+        const target = foundingDate ? calculateYears(foundingDate) :    +counter.getAttribute('data-target')
         const suffix = counter.getAttribute('data-sufixo') || ''
         const duration = 2000
-        const increment = target / (duration / 16)
+        const increment = (target - start) / (duration / 16)
 
         let actual = start
 
