@@ -346,6 +346,7 @@ const toggleDescBtn = document.getElementById('toggleDescBtn')
 
 let fotosAtuais = []
 let indiceAtual = 0
+let touchStartX = 0
 
 function atualizarFotoModal() {
     if (fotosAtuais.length === 0) return
@@ -419,6 +420,16 @@ if (modal) {
             fecharModal()
         }
     })
+
+    modal.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX
+    }, {passive: true})
+
+    modal.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX
+        if(touchStartX - touchEndX > 50) proximaFoto()
+        if(touchEndX - touchStartX > 50) fotoAnterior()
+    }, {passive: true})
 }
 
 if (toggleDescBtn) {
