@@ -56,16 +56,22 @@ function animateNumbers() {
 }
 
 if (sectionNumber) {
-    const observer = new IntersectionObserver((entry) => {
-        if (entry[0].isIntersecting && !animate) {
-            animateNumbers()
-            animate = true
-        }
-    }, { threshold: 0.5 }
-    )
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && !animate) {
+                animateNumbers()
+                animate = true
+                observer.unobserve(entry.target)
+            }
+        })
+    }, { 
+        threshold: 0.1,
+        rootMargin: '0px 0px -30px 0px'
+    })
 
     observer.observe(sectionNumber)
 }
+
 
 //Animação das sections ao rolar a página
 const observerSection = new IntersectionObserver((entry) => {
@@ -105,7 +111,7 @@ if (menuToggle && navHeader) {
     })
 }
 
-// Banco de Dados das fotos de cada projeto
+// Banco de Dados das fotos de cada projeto da section project
 const projectData = {
     'bmw-320i': {
         titulo: 'Bmw 320i',
@@ -293,19 +299,19 @@ const projectData = {
             './assets/img/Vectra/Vectra-10.jpeg'
         ]
     },
-    'up!': {
+    'up': {
         titulo: 'Volkswagem Up!',
         subtitulo: 'JP Sport Suspension / 13',
         descricao: 'Volkswagen Up usando suspensão a ar by @castorsuspensoes!!! Calçado nas @gisa.wheels aro 17" c/ pneus 195/40/17!',
         fotos: [
-            './assets/img/Up!/Up!-01.jpeg',
-            './assets/img/Up!/Up!-02.jpeg',
-            './assets/img/Up!/Up!-03.jpeg',
-            './assets/img/Up!/Up!-04.jpeg',
-            './assets/img/Up!/Up!-05.jpeg',
-            './assets/img/Up!/Up!-06.jpeg',
-            './assets/img/Up!/Up!-07.jpeg',
-            './assets/img/Up!/Up!-08.jpeg'
+            './assets/img/Up/Up-01.jpeg',
+            './assets/img/Up/Up-02.jpeg',
+            './assets/img/Up/Up-03.jpeg',
+            './assets/img/Up/Up-04.jpeg',
+            './assets/img/Up/Up-05.jpeg',
+            './assets/img/Up/Up-06.jpeg',
+            './assets/img/Up/Up-07.jpeg',
+            './assets/img/Up/Up-08.jpeg'
         ]
     },
     'f-250': {
@@ -366,7 +372,7 @@ document.querySelectorAll('.project-card').forEach(card => {
             modalDesc.textContent = dados.descricao
 
             modalDesc.classList.remove('expanded')
-            if(toggleDescBtn){
+            if (toggleDescBtn) {
                 toggleDescBtn.textContent = 'Ver mais...'
                 toggleDescBtn.style.display = 'none'
             }
@@ -378,7 +384,7 @@ document.querySelectorAll('.project-card').forEach(card => {
             modal.classList.add('active')
             document.body.style.overflow = 'hidden'
 
-            if(toggleDescBtn && modalDesc.scrollHeight > modalDesc.clientHeight){
+            if (toggleDescBtn && modalDesc.scrollHeight > modalDesc.clientHeight) {
                 toggleDescBtn.style.display = 'inline-block'
             }
         }
@@ -415,7 +421,7 @@ if (modal) {
     })
 }
 
-if(toggleDescBtn){
+if (toggleDescBtn) {
     toggleDescBtn.addEventListener('click', (e) => {
         e.stopPropagation()
         const isExpanded = modalDesc.classList.toggle('expanded')
