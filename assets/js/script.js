@@ -421,15 +421,31 @@ if (modal) {
         }
     })
 
+    let touchStartY = 0
+
     modal.addEventListener('touchstart', (e) => {
+        if (e.target.closest('.modal-infor-corner')) return
         touchStartX = e.changedTouches[0].screenX
-    }, {passive: true})
+        touchStartY = e.changedTouches[0].screenY
+    }, { passive: true })
 
     modal.addEventListener('touchend', (e) => {
-        touchEndX = e.changedTouches[0].screenX
-        if(touchStartX - touchEndX > 50) proximaFoto()
-        if(touchEndX - touchStartX > 50) fotoAnterior()
-    }, {passive: true})
+        if (e.target.closest('.modal-info-corner')) return
+
+        const touchEndX = e.changedTouches[0].screenX
+        const touchEndY = e.changedTouches[0].screenY
+
+        const diffX = touchStartX - touchEndX
+        const diffY = touchStartY - touchEndY
+
+        if(Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+            if (diffX > 0){
+                proximaFoto()
+            }else {
+                fotoAnterior()
+            }
+        }
+    }, { passive: true })
 }
 
 if (toggleDescBtn) {
@@ -448,3 +464,34 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight') proximaFoto()
     if (e.key === 'ArrowLeft') fotoAnterior()
 })
+
+//Animação de destaque automático nos links do menu ao rolar a página (ScrollSpy)
+const navLinks = document.querySelectorAll('.link-header')
+const sections = Array.from(navLinks)
+    .map(link => {
+        const href = link.getAttribute('href')
+        return href && href.startsWith('#') ? document.querySelector(href) : null
+    })
+    .filter(Boolean)
+
+function atualizarMenuAtivo() {
+    const scrollPos = window.scrollY + 150 // Compensação da altura do header fixo
+
+    sections.forEach(section => {
+        const top = section.offsetTop
+        const height = section.offsetHeight
+        const id = section.getAttribute('id')
+
+        if (scrollPos >= top && scrollPos < top + height) {
+            navLinks.forEach(link => {
+                link.classList.remove('active')
+                if (link.getAttribute('href') === `#${id}`) {
+                    link.classList.add('active')
+                }
+            })
+        }
+    })
+}
+
+window.addEventListener('scroll', atualizarMenuAtivo)
+window.addEventListener('load', atualizarMenuAtivo)
