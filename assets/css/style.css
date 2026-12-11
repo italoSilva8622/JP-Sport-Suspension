@@ -125,7 +125,8 @@ a {
     transition: .2s;
 }
 
-.link-header:hover {
+.link-header:hover, 
+    .link-header.active {
     color: var(--title);
 }
 
@@ -141,7 +142,8 @@ a {
     transition: width 0.3s ease;
 }
 
-.link-header:hover::after {
+.link-header:hover::after,
+.link-header.active::after {
     width: 100%;
 }
 
