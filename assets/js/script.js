@@ -668,3 +668,6 @@ function atualizarMenuAtivo() {
 
 window.addEventListener('scroll', atualizarMenuAtivo)
 window.addEventListener('load', atualizarMenuAtivo)
+
+//Atualização automática do ano do copywriter
+document.getElementById('ano-atual').textContent = new Date().getFullYear();
