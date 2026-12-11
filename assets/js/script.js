@@ -160,7 +160,7 @@ const projectData = {
         ]
     },
     'saveiro-summer': {
-        titulo: 'Volkswagem Saveiro Summer',
+        titulo: 'Volkswagen Saveiro Summer',
         subtitulo: 'JP Sport Suspension / 04',
         descricao: 'Se naquela época já era presença, imagina agora! \nVolkswagen Saveiro Summer + Kit rosca Slim',
         fotos: [
