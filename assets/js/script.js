@@ -671,3 +671,47 @@ window.addEventListener('load', atualizarMenuAtivo)
 
 //Atualização automática do ano do copywriter
 document.getElementById('ano-atual').textContent = new Date().getFullYear();
+
+//Indicador "Aberto / Fechado" em tempo real
+// Indicador "Aberto agora / Fechado" em tempo real (Horário de Fortaleza)
+function atualizarStatusOficina() {
+    const statusBadge = document.getElementById('statusOficina')
+    const statusTexto = document.getElementById('statusTexto')
+    if (!statusBadge || !statusTexto) return
+
+    // Obtém data e hora atual no fuso de Fortaleza
+    const agora = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Fortaleza' }))
+    const diaSemana = agora.getDay() // 0 = Domingo, 1 = Segunda ... 6 = Sábado
+    const hora = agora.getHours()
+    const minutos = agora.getMinutes()
+    const horarioAtual = hora + minutos / 60
+
+    let estaAberto = false
+
+    // Segunda (1) a Sexta (5): 08:00 às 18:00
+    if (diaSemana >= 1 && diaSemana <= 5) {
+        if (horarioAtual >= 8 && horarioAtual < 18) {
+            estaAberto = true
+        }
+    }
+    // Sábado (6): 08:00 às 12:00
+    else if (diaSemana === 6) {
+        if (horarioAtual >= 8 && horarioAtual < 12) {
+            estaAberto = true
+        }
+    }
+
+    statusBadge.classList.remove('aberto', 'fechado')
+
+    if (estaAberto) {
+        statusBadge.classList.add('aberto')
+        statusTexto.textContent = 'Aberto agora'
+    } else {
+        statusBadge.classList.add('fechado')
+        statusTexto.textContent = 'Fechado no momento'
+    }
+}
+
+atualizarStatusOficina()
+// Atualiza automaticamente a cada 1 minuto caso o cliente deixe a página aberta
+setInterval(atualizarStatusOficina, 60000)
