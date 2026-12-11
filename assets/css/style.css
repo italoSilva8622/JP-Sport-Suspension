@@ -1174,6 +1174,52 @@ a {
     right: 24px;
 }
 
+.modal-thumbnails {
+    position: fixed;
+    bottom: 24px;
+    right: 30px;
+    max-width: calc(100vw - 540px);
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 8px;
+    background: rgba(14, 14, 16, 0.85);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(6px);
+    z-index: 100001;
+    scrollbar-width: thin;
+    scrollbar-color: var(--button) transparent;
+}
+
+.modal-thumbnails::-webkit-scrollbar {
+    height: 4px;
+}
+
+.modal-thumbnails::-webkit-scrollbar-thumb {
+    background-color: var(--button);
+}
+
+.modal-thumb {
+    width: 64px;
+    height: 46px;
+    object-fit: cover;
+    border: 2px solid transparent;
+    opacity: 0.45;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.modal-thumb:hover {
+    opacity: 0.85;
+}
+
+.modal-thumb.active {
+    opacity: 1;
+    border-color: var(--button);
+    transform: scale(1.05);
+}
+
 /* Descrição no canto inferior esquerdo */
 .modal-info-corner {
     position: fixed;
@@ -1304,6 +1350,17 @@ a {
         grid-template-columns: 115px 1fr;
         padding: 24px;
     }
+
+    .modal-thumbnails {
+        left: 30px;
+        right: 30px;
+        bottom: 210px;
+        max-width: none;
+    }
+
+    .modal-stage {
+        padding-bottom: 270px;
+    }
 }
 
 @media (max-width: 900px) {
@@ -1432,7 +1489,7 @@ a {
     }
 
     .modal-stage {
-        padding: 70px 16px 170px;
+        padding: 70px 16px 245px;
     }
 
     .modal-stage img {
@@ -1440,9 +1497,7 @@ a {
     }
 
     .modal-nav {
-        width: 42px;
-        height: 42px;
-        font-size: 18px;
+        display: none;
     }
 
     .modal-prev {
@@ -1458,6 +1513,18 @@ a {
         right: 16px;
         width: 42px;
         height: 42px;
+    }
+
+    .modal-thumbnails {
+        left: 16px;
+        right: 16px;
+        bottom: 185px;
+        padding: 6px;
+    }
+
+    .modal-thumb {
+        width: 52px;
+        height: 38px;
     }
 
     .modal-info-corner {
