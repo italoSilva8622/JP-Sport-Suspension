@@ -343,10 +343,45 @@ const modalSubtitle = document.getElementById('modalSubtitle')
 const modalDesc = document.getElementById('modalDesc')
 const modalCounter = document.getElementById('modalCounter')
 const toggleDescBtn = document.getElementById('toggleDescBtn')
+const modalThumbnails = document.getElementById('modalThumbnails')
 
 let fotosAtuais = []
 let indiceAtual = 0
 let touchStartX = 0
+
+function preCarregarFotosVizinhas() {
+    if(fotosAtuais.length <= 1) return
+
+    const proxIndice = (indiceAtual + 1) % fotosAtuais.length
+    const antIndice = (indiceAtual - 1 + fotosAtuais.length) % fotosAtuais.length
+
+    const imgProx = new Image()
+    imgProx.src = fotosAtuais[proxIndice]
+
+    const imgAnt = new Image()
+    imgAnt.src = fotosAtuais[antIndice]
+}
+
+function renderizarMiniaturas() {
+    if (!modalThumbnails) return
+    modalThumbnails.innerHTML = ''
+
+    fotosAtuais.forEach((src, index) => {
+        const thumb = document.createElement('img')
+        thumb.src = src
+        thumb.alt = `Miniatura ${index + 1}`
+        thumb.classList.add('modal-thumb')
+        if (index === indiceAtual) thumb.classList.add('active')
+
+            thumb.addEventListener('click', (e) => {
+                e.stopPropagation()
+                indiceAtual = index
+                atualizarFotoModal()
+            })
+
+            modalThumbnails.appendChild(thumb)
+    })
+}
 
 function atualizarFotoModal() {
     if (fotosAtuais.length === 0) return
@@ -358,10 +393,21 @@ function atualizarFotoModal() {
     modalActiveImg.onload = () => {
         modalActiveImg.style.opacity = ''
         modalActiveImg.style.animation = 'fadeImg 0.25s ease'
+        preCarregarFotosVizinhas()
     }
 
     modalActiveImg.src = fotosAtuais[indiceAtual]
     modalCounter.textContent = `${indiceAtual + 1} / ${fotosAtuais.length}`
+
+    if (modalThumbnails) {
+        const thumbs = modalThumbnails.querySelectorAll('.modal-thumb')
+        thumbs.forEach((thumb, i) => {
+            thumb.classList.toggle('active', i === indiceAtual)
+            if (i === indiceAtual) {
+                thumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center'})
+            }
+        })
+    }
 }
 
 document.querySelectorAll('.project-card').forEach(card => {
@@ -384,6 +430,7 @@ document.querySelectorAll('.project-card').forEach(card => {
 
             fotosAtuais = dados.fotos
             indiceAtual = 0
+            renderizarMiniaturas()
             atualizarFotoModal()
 
             modal.classList.add('active')
@@ -429,12 +476,14 @@ if (modal) {
 
     modal.addEventListener('touchstart', (e) => {
         if (e.target.closest('.modal-infor-corner')) return
+        if (e.target.closest('.modal-thumbnails')) return
         touchStartX = e.changedTouches[0].screenX
         touchStartY = e.changedTouches[0].screenY
     }, { passive: true })
 
     modal.addEventListener('touchend', (e) => {
         if (e.target.closest('.modal-info-corner')) return
+        if (e.target.closest('.modal-thumbnails')) return
 
         const touchEndX = e.changedTouches[0].screenX
         const touchEndY = e.changedTouches[0].screenY
