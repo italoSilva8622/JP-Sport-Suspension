@@ -352,9 +352,13 @@ function atualizarFotoModal() {
     if (fotosAtuais.length === 0) return
 
     // Reinicia animação suave a cada troca de foto
+    modalActiveImg.style.opacity = '0'
     modalActiveImg.style.animation = 'none'
-    modalActiveImg.offsetHeight // força reflow
-    modalActiveImg.style.animation = null
+
+    modalActiveImg.onload = () => {
+        modalActiveImg.style.opacity = ''
+        modalActiveImg.style.animation = 'fadeImg 0.25s ease'
+    }
 
     modalActiveImg.src = fotosAtuais[indiceAtual]
     modalCounter.textContent = `${indiceAtual + 1} / ${fotosAtuais.length}`
