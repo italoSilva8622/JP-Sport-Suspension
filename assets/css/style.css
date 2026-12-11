@@ -1186,6 +1186,10 @@ a {
     right: 24px;
 }
 
+.modal-bottom-panel {
+    display: contents;
+}
+
 .modal-thumbnails {
     position: fixed;
     bottom: 24px;
@@ -1389,16 +1393,26 @@ a {
         grid-template-columns: 115px 1fr;
         padding: 24px;
     }
+    .modal-bottom-panel {
+        position: fixed;
+        bottom: 16px;
+        left: 16px;
+        right: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        z-index: 100001;
+    }
 
-    .modal-thumbnails {
-        left: 30px;
-        right: 30px;
-        bottom: 210px;
+    .modal-thumbnails,
+    .modal-info-corner {
+        position: static;
+        width: 100%;
         max-width: none;
     }
 
     .modal-stage {
-        padding-bottom: 270px;
+        padding: 70px 16px 280px;
     }
 }
 
@@ -1528,11 +1542,11 @@ a {
     }
 
     .modal-stage {
-        padding: 70px 16px 245px;
+        padding: 68px 16px 270px;
     }
 
     .modal-stage img {
-        max-height: 60vh;
+        max-height: 52vh;
     }
 
     .modal-nav {
@@ -1548,34 +1562,31 @@ a {
     }
 
     .modal-close {
-        top: 16px;
-        right: 16px;
-        width: 42px;
-        height: 42px;
+        top: 14px;
+        right: 14px;
+        width: 40px;
+        height: 40px;
     }
 
     .modal-thumbnails {
-        left: 16px;
-        right: 16px;
-        bottom: 185px;
         padding: 6px;
     }
 
     .modal-thumb {
-        width: 52px;
-        height: 38px;
+        width: 50px;
+        height: 36px;
     }
 
     .modal-info-corner {
-        left: 16px;
-        right: 16px;
-        bottom: 16px;
-        max-width: none;
-        padding: 14px 16px;
+        padding: 12px 14px;
     }
 
     .modal-info-corner h2 {
-        font-size: 20px;
+        font-size: 18px;
+    }
+
+    .modal-info-corner p.expanded{
+        max-height: 130px;
     }
 }
 
