@@ -1105,6 +1105,18 @@ a {
     border: 1px solid var(--border);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
     animation: fadeImg 0.25s ease;
+    cursor: zoom-in;
+    transition: transform 0.25s ease;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.modal-stage img.zoomed {
+    cursor: grab;
+}
+
+.modal-stage img.zoomed:active {
+    cursor: grabbing;
 }
 
 @keyframes fadeImg {
@@ -1303,6 +1315,33 @@ a {
     font-weight: 600;
     letter-spacing: 0.14em;
     color: var(--title);
+}
+
+.modal-info-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 4px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-quote-btn {
+    font-family: var(--p);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--title);
+    background-color: var(--button);
+    padding: 7px 14px;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.modal-quote-btn:hover {
+    box-shadow: 0 0 18px rgba(220, 38, 38, 0.75);
+    transform: translateY(-1px);
 }
 
 /* Responsividade para notebooks até 1200PX, tablets e celulares */
