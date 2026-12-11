@@ -64,7 +64,7 @@ if (sectionNumber) {
                 observer.unobserve(entry.target)
             }
         })
-    }, { 
+    }, {
         threshold: 0.1,
         rootMargin: '0px 0px -30px 0px'
     })
@@ -158,21 +158,21 @@ const projectData = {
             './assets/img/Kadett-gsi/Kadett-04.jpeg'
         ]
     },
-    'parati-summer': {
-        titulo: 'Volkswagem Parati Summer',
+    'saveiro-summer': {
+        titulo: 'Volkswagem Saveiro Summer',
         subtitulo: 'JP Sport Suspension / 04',
         descricao: 'Se naquela época já era presença, imagina agora! \nVolkswagen Saveiro Summer + Kit rosca Slim',
         fotos: [
-            './assets/img/Parati-summer/Parati-01.jpeg',
-            './assets/img/Parati-summer/Parati-02.jpeg',
-            './assets/img/Parati-summer/Parati-03.jpeg',
-            './assets/img/Parati-summer/Parati-04.jpeg',
-            './assets/img/Parati-summer/Parati-05.jpeg',
-            './assets/img/Parati-summer/Parati-06.jpeg',
-            './assets/img/Parati-summer/Parati-07.jpeg',
-            './assets/img/Parati-summer/Parati-08.jpeg',
-            './assets/img/Parati-summer/Parati-09.jpeg',
-            './assets/img/Parati-summer/Parati-10.jpeg'
+            './assets/img/Saveiro-summer/Saveiro-01.jpeg',
+            './assets/img/Saveiro-summer/Saveiro-02.jpeg',
+            './assets/img/Saveiro-summer/Saveiro-03.jpeg',
+            './assets/img/Saveiro-summer/Saveiro-04.jpeg',
+            './assets/img/Saveiro-summer/Saveiro-05.jpeg',
+            './assets/img/Saveiro-summer/Saveiro-06.jpeg',
+            './assets/img/Saveiro-summer/Saveiro-07.jpeg',
+            './assets/img/Saveiro-summer/Saveiro-08.jpeg',
+            './assets/img/Saveiro-summer/Saveiro-09.jpeg',
+            './assets/img/Saveiro-summer/Saveiro-10.jpeg'
         ]
     },
     'hillux-srx': {
@@ -295,8 +295,7 @@ const projectData = {
             './assets/img/Vectra/Vectra-06.jpeg',
             './assets/img/Vectra/Vectra-07.jpeg',
             './assets/img/Vectra/Vectra-08.jpeg',
-            './assets/img/Vectra/Vectra-09.jpeg',
-            './assets/img/Vectra/Vectra-10.jpeg'
+            './assets/img/Vectra/Vectra-09.jpeg'
         ]
     },
     'up': {
@@ -344,13 +343,123 @@ const modalDesc = document.getElementById('modalDesc')
 const modalCounter = document.getElementById('modalCounter')
 const toggleDescBtn = document.getElementById('toggleDescBtn')
 const modalThumbnails = document.getElementById('modalThumbnails')
+const modalWhatsappBtn = document.getElementById('modalWhatsappBtn')
 
 let fotosAtuais = []
 let indiceAtual = 0
 let touchStartX = 0
+let isZoomed = false
+let zoomX = 0
+let zoomY = 0
+let isDraggingZoom = false
+let dragStartX = 0
+let dragStartY = 0
+let lastTapTime = 0
+
+function resetarZoom() {
+    isZoomed = false
+    zoomX = 0
+    zoomY = 0
+    isDraggingZoom = false
+    if (modalActiveImg) {
+        modalActiveImg.classList.remove('zoomed')
+        modalActiveImg.style.transform = 'scale(1) translate(0px, 0px)'
+    }
+}
+
+function alternarZoom(clientX, clientY) {
+    if (!modalActiveImg) return
+
+    if (!isZoomed) {
+        isZoomed = true
+        modalActiveImg.classList.add('zoomed')
+
+        // Centraliza o zoom próximo de onde o usuário clicou/tocou
+        const rect = modalActiveImg.getBoundingClientRect()
+        const offsetX = (rect.width / 2 - (clientX - rect.left)) * 0.6
+        const offsetY = (rect.height / 2 - (clientY - rect.top)) * 0.6
+
+        zoomX = offsetX
+        zoomY = offsetY
+        modalActiveImg.style.transform = `scale(1.8) translate(${zoomX}px, ${zoomY}px)`
+    } else {
+        resetarZoom()
+    }
+}
+
+if (modalActiveImg) {
+    // Clique no desktop para dar/tirar zoom (ignora se acabou de arrastar)
+    let moveuMouse = false
+
+    modalActiveImg.addEventListener('mousedown', (e) => {
+        moveuMouse = false
+        if (!isZoomed) return
+        e.preventDefault()
+        isDraggingZoom = true
+        dragStartX = e.clientX - zoomX * 1.8
+        dragStartY = e.clientY - zoomY * 1.8
+        modalActiveImg.style.transition = 'none'
+    })
+
+    window.addEventListener('mousemove', (e) => {
+        if (!isDraggingZoom) return
+        moveuMouse = true
+        zoomX = (e.clientX - dragStartX) / 1.8
+        zoomY = (e.clientY - dragStartY) / 1.8
+        modalActiveImg.style.transform = `scale(1.8) translate(${zoomX}px, ${zoomY}px)`
+    })
+
+    window.addEventListener('mouseup', () => {
+        if (isDraggingZoom) {
+            isDraggingZoom = false
+            modalActiveImg.style.transition = 'transform 0.25s ease'
+        }
+    })
+
+    modalActiveImg.addEventListener('click', (e) => {
+        e.stopPropagation()
+        if (moveuMouse) return
+        alternarZoom(e.clientX, e.clientY)
+    })
+
+    // Toque duplo e arraste no celular
+    modalActiveImg.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+            const now = Date.now()
+            if (now - lastTapTime < 300) {
+                e.preventDefault()
+                alternarZoom(e.touches[0].clientX, e.touches[0].clientY)
+                lastTapTime = 0
+                return
+            }
+            lastTapTime = now
+
+            if (isZoomed) {
+                isDraggingZoom = true
+                dragStartX = e.touches[0].clientX - zoomX * 1.8
+                dragStartY = e.touches[0].clientY - zoomY * 1.8
+                modalActiveImg.style.transition = 'none'
+            }
+        }
+    }, { passive: false })
+
+    modalActiveImg.addEventListener('touchmove', (e) => {
+        if (!isZoomed || !isDraggingZoom || e.touches.length !== 1) return
+        e.preventDefault()
+        zoomX = (e.touches[0].clientX - dragStartX) / 1.8
+        zoomY = (e.touches[0].clientY - dragStartY) / 1.8
+        modalActiveImg.style.transform = `scale(1.8) translate(${zoomX}px, ${zoomY}px)`
+    }, { passive: false })
+
+    modalActiveImg.addEventListener('touchend', () => {
+        isDraggingZoom = false
+        modalActiveImg.style.transition = 'transform 0.25s ease'
+    })
+}
+
 
 function preCarregarFotosVizinhas() {
-    if(fotosAtuais.length <= 1) return
+    if (fotosAtuais.length <= 1) return
 
     const proxIndice = (indiceAtual + 1) % fotosAtuais.length
     const antIndice = (indiceAtual - 1 + fotosAtuais.length) % fotosAtuais.length
@@ -373,17 +482,18 @@ function renderizarMiniaturas() {
         thumb.classList.add('modal-thumb')
         if (index === indiceAtual) thumb.classList.add('active')
 
-            thumb.addEventListener('click', (e) => {
-                e.stopPropagation()
-                indiceAtual = index
-                atualizarFotoModal()
-            })
+        thumb.addEventListener('click', (e) => {
+            e.stopPropagation()
+            indiceAtual = index
+            atualizarFotoModal()
+        })
 
-            modalThumbnails.appendChild(thumb)
+        modalThumbnails.appendChild(thumb)
     })
 }
 
 function atualizarFotoModal() {
+    resetarZoom()
     if (fotosAtuais.length === 0) return
 
     // Reinicia animação suave a cada troca de foto
@@ -404,7 +514,7 @@ function atualizarFotoModal() {
         thumbs.forEach((thumb, i) => {
             thumb.classList.toggle('active', i === indiceAtual)
             if (i === indiceAtual) {
-                thumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center'})
+                thumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' })
             }
         })
     }
@@ -421,6 +531,13 @@ document.querySelectorAll('.project-card').forEach(card => {
             modalTitle.textContent = dados.titulo
             modalSubtitle.textContent = dados.subtitulo
             modalDesc.textContent = dados.descricao
+
+            if (modalWhatsappBtn) {
+
+                const numeroWhatsapp = '558587732407'
+                const mensagem = `Olá JP Sport Suspension! Vi o projeto *${dados.titulo}* no site e gostaria de fazer um orçamento parecido.`
+                modalWhatsappBtn.href = `https://wa.me/${numeroWhatsapp}?text=${encodeURIComponent(mensagem)}`
+            }
 
             modalDesc.classList.remove('expanded')
             if (toggleDescBtn) {
@@ -456,6 +573,7 @@ function fotoAnterior() {
 }
 
 function fecharModal() {
+    resetarZoom()
     modal.classList.remove('active')
     document.body.style.overflow = 'auto'
 }
@@ -475,7 +593,8 @@ if (modal) {
     let touchStartY = 0
 
     modal.addEventListener('touchstart', (e) => {
-        if (e.target.closest('.modal-infor-corner')) return
+        if (isZoomed) return
+        if (e.target.closest('.modal-info-corner')) return
         if (e.target.closest('.modal-thumbnails')) return
         touchStartX = e.changedTouches[0].screenX
         touchStartY = e.changedTouches[0].screenY
@@ -491,10 +610,10 @@ if (modal) {
         const diffX = touchStartX - touchEndX
         const diffY = touchStartY - touchEndY
 
-        if(Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
-            if (diffX > 0){
+        if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+            if (diffX > 0) {
                 proximaFoto()
-            }else {
+            } else {
                 fotoAnterior()
             }
         }
