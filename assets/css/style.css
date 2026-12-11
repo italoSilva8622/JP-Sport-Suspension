@@ -945,6 +945,58 @@ a {
     color: #d4d4d4;
 }
 
+/* Estilização do status da ofina se está no estado aberto ou fechado */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--p);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #888;
+}
+
+.status-badge.aberto {
+    color: #4ade80;
+    border-color: rgba(74, 222, 128, 0.3);
+    background-color: rgba(74, 222, 128, 0.08);
+}
+
+.status-badge.aberto .status-dot {
+    background-color: #22c55e;
+    box-shadow: 0 0 8px #22c55e;
+    animation: pulseStatus 1.8s infinite;
+}
+
+.status-badge.fechado {
+    color: #f87171;
+    border-color: rgba(248, 113, 113, 0.3);
+    background-color: rgba(248, 113, 113, 0.08);
+}
+
+.status-badge.fechado .status-dot {
+    background-color: var(--button);
+}
+
+@keyframes pulseStatus {
+    0% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.2); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
 .info-value p {
     font-family: var(--h2);
     font-size: 16px;
@@ -1071,6 +1123,7 @@ a {
     transform: scale(1.08);
 }
 
+/* Estilização do modal das imagens dos projetos */
 .modal-overlay {
     position: fixed;
     inset: 0;
