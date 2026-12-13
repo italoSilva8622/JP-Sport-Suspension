@@ -176,18 +176,18 @@ const projectData = {
             './assets/img/Saveiro-summer/Saveiro-10.jpeg'
         ]
     },
-    'hillux-srx': {
-        titulo: 'Toyota Hillux SRX',
+    'hilux-srx': {
+        titulo: 'Toyota Hilux SRX',
         subtitulo: 'JP Sport Suspension / 05',
-        descricao: 'Dar uma olhada neste projeto \nToyota Hillux 50"Anniversary com o nosso Kit Lift instalado!',
+        descricao: 'Dar uma olhada neste projeto \nToyota Hilux 50ᵗʰ Anniversary com o nosso Kit Lift instalado!',
         fotos: [
-            './assets/img/Hillux-srx/Hillux-01.jpeg',
-            './assets/img/Hillux-srx/Hillux-02.jpeg',
-            './assets/img/Hillux-srx/Hillux-03.jpeg',
-            './assets/img/Hillux-srx/Hillux-04.jpeg',
-            './assets/img/Hillux-srx/Hillux-05.jpeg',
-            './assets/img/Hillux-srx/Hillux-06.jpeg',
-            './assets/img/Hillux-srx/Hillux-07.jpeg'
+            './assets/img/Hilux-srx/Hilux-01.jpeg',
+            './assets/img/Hilux-srx/Hilux-02.jpeg',
+            './assets/img/Hilux-srx/Hilux-03.jpeg',
+            './assets/img/Hilux-srx/Hilux-04.jpeg',
+            './assets/img/Hilux-srx/Hilux-05.jpeg',
+            './assets/img/Hilux-srx/Hilux-06.jpeg',
+            './assets/img/Hilux-srx/Hilux-07.jpeg'
         ]
     },
     'troller-t4': {
@@ -328,7 +328,22 @@ const projectData = {
             './assets/img/F-250/Ford-07.jpeg',
             './assets/img/F-250/Ford-08.jpeg',
             './assets/img/F-250/Ford-09.jpeg',
-            './assets/img/F-250/Ford-10.jpeg',
+            './assets/img/F-250/Ford-10.jpeg'
+        ]
+    },
+    'virtus': {
+        titulo: 'Volkswagen Virtus',
+        subtitulo: 'JP Sport Suspension / 15',
+        descricao: 'Projeto diretamente do forno pra vocês! Virtus montado na suspensão a ar e calçado nas aro 20”.',
+        fotos: [
+            './assets/img/Virtus/04.jpeg',
+            './assets/img/Virtus/02.jpeg',
+            './assets/img/Virtus/03.jpeg',
+            './assets/img/Virtus/01.jpeg',
+            './assets/img/Virtus/05.jpeg',
+            './assets/img/Virtus/06.jpeg',
+            './assets/img/Virtus/07.jpeg',
+            './assets/img/Virtus/08.jpeg'
         ]
     }
 }
@@ -715,3 +730,30 @@ function atualizarStatusOficina() {
 atualizarStatusOficina()
 // Atualiza automaticamente a cada 1 minuto caso o cliente deixe a página aberta
 setInterval(atualizarStatusOficina, 60000)
+
+// Copia o endereço na section contact
+function ativarBotaoCopiar(btnId, textId, origemId, mensagemCopiado) {
+    const btn = document.getElementById(btnId)
+    const label = document.getElementById(textId)
+    const origem = document.getElementById(origemId)
+    if (!btn || !label || !origem) return
+
+    btn.addEventListener('click', () => {
+        const texto = origem.textContent.trim()
+
+        navigator.clipboard.writeText(texto).then(() => {
+            const textoOriginal = label.textContent
+            label.textContent = mensagemCopiado
+            btn.classList.add('copied')
+
+            setTimeout(() => {
+                label.textContent = textoOriginal
+                btn.classList.remove('copied')
+            }, 2500)
+        })
+    })
+}
+
+ativarBotaoCopiar('copyAddressBtn', 'copyAddressText', 'enderecoTexto', 'Endereço copiado!')
+ativarBotaoCopiar('copyPhoneBtn', 'copyPhoneText', 'telefoneTexto', 'Copiado!')
+
