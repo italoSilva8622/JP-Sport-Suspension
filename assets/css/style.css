@@ -309,9 +309,13 @@ a {
     display: flex;
     width: max-content;
     animation: deslizar 20s linear infinite;
+    will-change: transform;
 }
 
 .carousel {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding-right: 8px;
     font-family: var(--carousel-text);
     font-size: clamp(14px, 1.8vw, 22px);
     font-weight: 200;
