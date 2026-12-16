@@ -2,7 +2,7 @@
 
 Landing page institucional e portfólio de projetos desenvolvida para a **JP Sport Suspension**, oficina especializada em suspensão automotiva sob medida localizada em Fortaleza/CE. O site apresenta os serviços oferecidos, uma galeria interativa com projetos reais entregues, a história da oficina desde 2012 e canais rápidos para orçamento e localização.
 
-![Status do Projeto](https://shields.io)
+![Discourse Status](https://img.shields.io/discourse/status)
 ![HTML5](https://shields.io)
 ![CSS3](https://shields.io)
 ![JavaScript](https://shields.io)
@@ -80,4 +80,4 @@ O projeto foi construído do zero com foco em performance e sem dependências ex
 
 ## 👨‍💻 Autor
 
-Desenvolvido por **[Ítalo Silva](https://github.com)**.
+Desenvolvido por **[Ítalo Silva](https://github.com/italoSilva8622)**.
