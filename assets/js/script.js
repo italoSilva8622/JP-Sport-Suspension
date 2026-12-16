@@ -711,7 +711,7 @@ function atualizarStatusOficina() {
     }
     // Sábado (6): 08:00 às 12:00
     else if (diaSemana === 6) {
-        if (horarioAtual >= 8 && horarioAtual < 12) {
+        if (horarioAtual >= 9 && horarioAtual < 12) {
             estaAberto = true
         }
     }
