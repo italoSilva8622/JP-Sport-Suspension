@@ -1,64 +1,83 @@
-# 🚗 JP Sport Suspension — Landing Page
+# 🚗 JP Sport Suspension — Especialistas em Suspensão Automotiva
 
-Landing page institucional desenvolvida **do zero** para a **JP Sport Suspension**, oficina especializada em preparação, customização de suspensões automotivas, performance e projetos especiais em Fortaleza - CE.
+Landing page institucional e portfólio de projetos desenvolvida para a **JP Sport Suspension**, oficina especializada em suspensão automotiva sob medida localizada em Fortaleza/CE. O site apresenta os serviços oferecidos, uma galeria interativa com projetos reais entregues, a história da oficina desde 2012 e canais rápidos para orçamento e localização.
 
-🔗 **Acesse o projeto online:** [JP Sport Suspension](https://github.io)
+![Discourse Status](https://img.shields.io/discourse/status)
+![HTML5](https://shields.io)
+![CSS3](https://shields.io)
+![JavaScript](https://shields.io)
 
 ---
 
-## 💻 Sobre o Projeto
+## 🔗 Demonstração
 
-Este projeto foi criado para consolidar na prática os fundamentos de desenvolvimento Front-End aprendidos no **DevClub**, além de aplicar conhecimentos extras pesquisados por conta própria, como otimização para buscadores (**SEO**), protocolo **Open Graph (`og:image`)** para compartilhamento em redes sociais e animações baseadas na rolagem da página.
+Acesse o projeto online no GitHub Pages: **[JP Sport Suspension — Site Oficial](https://italosilva8622.github.io/JP-Sport-Suspension/)**
 
-### ✨ Funcionalidades já implementadas
-- **Header dinâmico:** Barra de navegação fixa com transição de fundo ao rolar a página e menu responsivo (hambúrguer) para dispositivos móveis.
-- **Hero Section com letreiro infinito:** Banner principal com chamada de impacto e carrossel contínuo de serviços em CSS puro.
-- **Catálogo de Serviços e Projetos:** Grid estruturado apresentando especialidades (suspensão fixa, rosca, ar, som, rodas e projetos especiais) e galeria de veículos.
-- **História e Avaliações:** Seção institucional sobre o fundador (Robson Johnattan) e prova social com avaliações de clientes.
-- **Animações no Scroll (`IntersectionObserver`):** Efeito *reveal* suave na entrada das seções e contadores numéricos animados.
-- **Conversão direta:** Botões estratégicos e ícone flutuante integrados com o WhatsApp da oficina, além de link direto para o Instagram.
-- **SEO & Open Graph:** Configuração completa de `<meta>` tags, favicon e prévia personalizada para compartilhamento de link.
+![Preview do Projeto](./assets/img/preview/Hero-principal.png)
+
+
+---
+
+## ✨ Funcionalidades e Destaques
+
+* **Galeria de Projetos em Bento Grid + Modal Interativo:** Exibição de 15 projetos reais (como BMW 320i, Honda Civic, Troller T-4, Hilux SRX e clássicos) com modal em tela cheia.
+* **Visualizador Avançado de Fotos:** Suporte a miniaturas, pré-carregamento de imagens vizinhas, navegação por teclado (`ESC`, `←`, `→`), gestos de arrastar (*swipe*) no mobile e **zoom interativo** com clique duplo ou toque duplo.
+* **Orçamento Contextual via WhatsApp:** Botão dentro de cada projeto que gera automaticamente uma mensagem personalizada no WhatsApp já informando o modelo do veículo visualizado.
+* **Status da Oficina em Tempo Real:** Indicador dinâmico que verifica o fuso horário de Fortaleza (`America/Fortaleza`) e informa se a oficina está **"Aberto agora"** ou **"Fechado no momento"** de acordo com o dia e horário de funcionamento.
+* **Contadores Animados e Scroll Reveal:** Animações acionadas via `IntersectionObserver` que calculam automaticamente os anos de mercado desde a fundação (2012) e revelam as seções suavemente durante a rolagem.
+* **Ações Rápidas de Contato e Localização:** Botões com cópia automática para área de transferência (endereço e telefone) e atalhos diretos para rotas no Google Maps e Waze.
+* **Design Responsivo e Identidade Visual:** Layout *dark* com tipografia personalizada, *marquee* contínuo na seção principal e menu hambúrguer adaptado para dispositivos móveis.
 
 ---
 
 ## 🛠️ Tecnologias Utilizadas
 
-- **HTML5** (Semântica, SEO e Open Graph)
-- **CSS3** (Variáveis CSS, Flexbox, CSS Grid, Keyframes e Media Queries)
-- **JavaScript (ES6+)** (Manipulação do DOM e `IntersectionObserver` API)
+O projeto foi construído do zero com foco em performance e sem dependências externas:
 
----
-
-## 🚧 Status do Projeto (Em desenvolvimento)
-
-O núcleo visual e responsivo já está no ar, mas algumas melhorias finais estão mapeadas antes da entrega definitiva:
-
-- [ ] Substituir fotos e títulos repetidos na galeria **Projetos em destaque** pelos projetos reais da oficina.
-- [ ] Atualizar os valores finais dos contadores na seção de estatísticas (ano de fundação `2012`, anos de experiência e projetos entregues).
-- [ ] Revisar os textos finais dos depoimentos de clientes e informações de horário.
-- [ ] Testes finais de compartilhamento e responsividade em diferentes dispositivos móveis.
+* **HTML5:** Estrutura semântica e meta tags configuradas para SEO e compartilhamento social (`Open Graph`).
+* **CSS3:** Variáveis CSS (`:root`), CSS Grid (Bento Grid), Flexbox, animações com `@keyframes` e media queries para responsividade completa.
+* **JavaScript (Vanilla):** Manipulação do DOM, `IntersectionObserver`, `Clipboard API`, eventos de toque/arraste e controle de estado do modal.
 
 ---
 
 ## 📂 Estrutura de Pastas
 
 ```text
-JP-Sport-Suspension/
-├── index.html
-├── README.md
-└── assets/
-    ├── css/
-    │   └── style.css
-    ├── js/
-    │   └── script.js
-    └── img/
-        └── ...
+📁 JP-Sport-Suspension
+ ├── 📁 .vscode/             # Configurações do editor
+ ├── 📁 assets/
+ │    ├── 📁 css/
+ │    │    └── 📄 style.css  # Estilização global, variáveis e responsividade
+ │    ├── 📁 img/
+ │    │    ├── 📁 Bmw-320/   # Fotos dos projetos (15 pastas por veículo)
+ │    │    ├── 📁 Civic/
+ │    │    ├── 📁 ...
+ │    │    ├── 📁 preview/   # Captura de tela utilizada neste README
+ │    │    ├── 🖼️ Johnattan.jpg
+ │    │    ├── 🖼️ logo_jp_sport_suspension.png
+ │    │    └── 🖼️ Virtus-panel.jpg
+ │    └── 📁 js/
+ │         └── 📄 script.js  # Galeria, modal com zoom, status e animações
+ ├── 📄 index.html           # Estrutura principal da landing page
+ └── 📄 README.md            # Documentação do projeto
 ```
+
+---
+
+## 🚀 Como executar localmente
+
+1. Clone o repositório:
+   ```bash
+   git clone https://github.com
+   ```
+2. Acesse a pasta do projeto:
+   ```bash
+   cd JP-Sport-Suspension
+   ```
+3. Abra o arquivo `index.html` no seu navegador de preferência ou utilize a extensão **Live Server** no VS Code.
 
 ---
 
 ## 👨‍💻 Autor
 
-Desenvolvido por **Ítalo Silva**.
-
-- GitHub: [@italosilva8622](https://github.com)
+Desenvolvido por **[Ítalo Silva](https://github.com/italoSilva8622)**.
