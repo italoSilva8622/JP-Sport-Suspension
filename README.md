@@ -84,4 +84,4 @@ O projeto foi construído do zero com foco em performance e sem dependências ex
 
 ## 👨‍💻 Autor
 
-Desenvolvido por **[Italo Silva](https://github.com)**.
+Desenvolvido por **[Italo Silva](https://github.com/italoSilva8622)**.
